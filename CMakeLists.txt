@@ -20,8 +20,8 @@ juce_add_plugin(NoxenzBuild
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 target_sources(NoxenzBuild PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    PluginProcessor.cpp
+    PluginEditor.cpp)
 
 target_compile_definitions(NoxenzBuild PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
