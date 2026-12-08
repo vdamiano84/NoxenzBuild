@@ -1,0 +1,35 @@
+NOXENZ BUILD - plugin VST3 gratuito per build-up
+Solo Windows 64 bit. Testato in FL Studio.
+
+INSTALLAZIONE
+1. Estrai questo zip.
+2. Copia la cartella "Noxenz Build.vst3" in:
+   C:\Program Files\Common Files\VST3
+   (Windows chiedera' il permesso da amministratore: conferma)
+3. Apri FL Studio: Options > Manage plugins > Find installed plugins
+4. Cerca "Noxenz Build" e caricalo su un insert del mixer.
+
+COME SI USA
+- Muovi un attimo il fader BUILD, poi nel menu di FL Studio vai su
+  Tools > Last tweaked > Create automation clip
+- Disegna la rampa da 0 a 1 sulle ultime 8 o 16 battute prima del drop
+- Sul drop riporta BUILD a 0: echo e reverb si tagliano di netto
+
+PARAMETRI
+FILTER, ECHO, SPACE, RATE, NOISE, WIDTH = quanto ogni effetto segue BUILD
+RESO e GATE = extra per build piu' aggressivi (spenti di default)
+ECHO TIME = 1/4, 1/8 puntato, 1/8, 1/16
+
+PROBLEMI?
+- Non lo vedi in FL Studio: controlla di averlo copiato in "Program Files"
+  e NON in "Program Files (x86)", poi rifai Find installed plugins.
+
+LICENZA E CREDITI
+Noxenz Build e' software libero, rilasciato sotto licenza GNU AGPLv3.
+Codice sorgente: https://github.com/vdamiano84/NoxenzBuild
+Costruito con JUCE (https://juce.com), usato sotto licenza AGPLv3.
+VST is a trademark of Steinberg Media Technologies GmbH.
+Fornito "cosi' com'e'", senza garanzie di alcun tipo.
+Copyright (C) 2026 NOXENZ
+
+Creato da NOXENZ - segui @noxenz per altri plugin e tutorial.
