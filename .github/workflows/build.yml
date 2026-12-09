@@ -1,18 +1,29 @@
 name: build
 on: [push, workflow_dispatch]
 jobs:
-  build:
-    strategy:
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release --parallel
       - uses: actions/upload-artifact@v4
         with:
-          name: NoxenzBuild-${{ matrix.os }}
+          name: NoxenzBuild-windows-latest
           path: |
             build/NoxenzBuild_artefacts/Release/VST3
             build/NoxenzBuild_artefacts/Release/Standalone
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - run: cmake --build build --config Release --parallel
+      - run: |
+          codesign --force --deep -s - "build/NoxenzBuild_artefacts/Release/VST3/Noxenz Build.vst3"
+          mkdir -p out
+          ditto -c -k --keepParent "build/NoxenzBuild_artefacts/Release/VST3/Noxenz Build.vst3" "out/Noxenz Build mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NoxenzBuild-macos
+          path: out
